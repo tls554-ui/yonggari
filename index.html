@@ -23,7 +23,12 @@
   <meta name="twitter:description" content="오늘 특가·생활 꿀템, 필요한 것만 바로 열기">
   <meta name="twitter:image" content="https://tls554-ui.github.io/yonggari/og.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%96%3C/text%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%96%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="용가리마켓">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <style>
     :root {
       color-scheme: dark;
@@ -386,6 +391,46 @@
 
     .foot { padding: 2px 6px 0; text-align: center; }
     .foot p { margin: 0; font-size: 11.5px; line-height: 1.55; color: var(--quiet); }
+
+    /* slim PWA install (맨 아래, 공정위 문구 바로 위) */
+    .install-slim { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 2px; }
+    .install-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgb(255 255 255 / .16);
+      background: transparent;
+      color: var(--quiet);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background-color 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out;
+    }
+    .install-btn:active { transform: scale(.96); background: var(--fill); color: var(--text); }
+    .install-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+    .install-btn[hidden], .install-slim[hidden], .install-tip[hidden] { display: none; }
+    .install-tip {
+      margin: 0;
+      max-width: 340px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid rgb(255 255 255 / .10);
+      color: var(--text);
+      font-size: 12px;
+      line-height: 1.45;
+      text-align: center;
+    }
+    @media (display-mode: standalone) { .install-slim { display: none !important; } }
   </style>
 </head>
 <body>
@@ -781,6 +826,11 @@
       </div>
     </section>
 
+    <div class="install-slim" id="installSlim">
+      <button type="button" class="install-btn" id="installBtn">📲 홈 화면에 추가</button>
+      <p class="install-tip" id="installTip" role="status" aria-live="polite" hidden></p>
+    </div>
+
     <footer class="foot">
       <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </footer>
@@ -1029,6 +1079,74 @@
     syncAgeChips();
     renderWinter(false);
     renderDog(false);
+  })();
+  </script>
+  <script>
+  (function () {
+    'use strict';
+    var wrapEl = document.getElementById('installSlim');
+    var btn = document.getElementById('installBtn');
+    var tip = document.getElementById('installTip');
+    if (!wrapEl || !btn || !tip) return;
+
+    var standalone = false;
+    try {
+      standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    } catch (e) {}
+    if (standalone) { wrapEl.hidden = true; return; }
+
+    var deferred = null;
+    var tipTimer = 0;
+    function hideTip() { tip.hidden = true; tip.textContent = ''; }
+    function showTip(msg) {
+      tip.textContent = msg;
+      tip.hidden = false;
+      window.clearTimeout(tipTimer);
+      tipTimer = window.setTimeout(hideTip, 9000);
+    }
+    function guideText() {
+      var ua = navigator.userAgent || '';
+      if (/KAKAOTALK/i.test(ua)) return '오른쪽 아래 ⋮ → 다른 브라우저로 열기를 누르면 홈 화면에 추가할 수 있어요';
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isIOS && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua)) return '아래 공유 버튼(↑) → 홈 화면에 추가를 눌러 주세요';
+      return '브라우저 메뉴(⋮) → 홈 화면에 추가를 눌러 주세요';
+    }
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      deferred = e;
+    });
+    window.addEventListener('appinstalled', function () {
+      wrapEl.hidden = true;
+    });
+
+    btn.addEventListener('click', function () {
+      if (deferred) {
+        var ev = deferred;
+        deferred = null;
+        hideTip();
+        try {
+          ev.prompt();
+          if (ev.userChoice && typeof ev.userChoice.then === 'function') {
+            ev.userChoice.then(function (c) {
+              if (c && c.outcome === 'accepted') wrapEl.hidden = true;
+            }).catch(function () {});
+          }
+        } catch (err) { showTip(guideText()); }
+        return;
+      }
+      showTip(guideText());
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    'use strict';
+    if (!('serviceWorker' in navigator)) return;
+    if (!(location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) return;
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+    });
   })();
   </script>
 </body>
