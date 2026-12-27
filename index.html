@@ -392,33 +392,38 @@
     .foot { padding: 2px 6px 0; text-align: center; }
     .foot p { margin: 0; font-size: 11.5px; line-height: 1.55; color: var(--quiet); }
 
-    /* slim PWA install (맨 아래, 공정위 문구 바로 위) */
-    .install-slim { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 2px; }
+    /* big PWA install (맨 아래, 공정위 문구 바로 위) */
+    .install-slim { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin-top: 2px; }
     .install-btn {
       appearance: none;
       -webkit-appearance: none;
       margin: 0;
-      display: inline-flex;
+      width: 100%;
+      height: 50px;
+      padding: 0 18px;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      height: 34px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid rgb(255 255 255 / .16);
-      background: transparent;
-      color: var(--quiet);
-      font-size: 12.5px;
-      font-weight: 600;
+      gap: 9px;
+      border-radius: 14px;
+      border: 1.5px solid #4ADE80;
+      background: #1E3323;
+      color: #F0FBF3;
+      font-size: 15px;
+      font-weight: 800;
       letter-spacing: -0.01em;
       line-height: 1;
       cursor: pointer;
-      transition: transform 120ms ease-out, background-color 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out;
+      box-shadow: 0 4px 14px rgb(0 0 0 / .25);
+      transition: transform 120ms ease-out, background-color 160ms ease-out, border-color 160ms ease-out;
     }
-    .install-btn:active { transform: scale(.96); background: var(--fill); color: var(--text); }
-    .install-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+    .install-btn .install-ico { font-size: 20px; line-height: 1; flex: none; }
+    .install-btn .install-label { display: inline-block; }
+    .install-btn:active { transform: scale(.985); background: #26432E; border-color: #7AD38C; }
+    .install-btn:focus-visible { outline: 2px solid #7AD38C; outline-offset: 2px; }
     .install-btn[hidden], .install-slim[hidden], .install-tip[hidden] { display: none; }
     .install-tip {
+      align-self: center;
       margin: 0;
       max-width: 340px;
       padding: 7px 12px;
@@ -827,7 +832,7 @@
     </section>
 
     <div class="install-slim" id="installSlim">
-      <button type="button" class="install-btn" id="installBtn">📲 홈 화면에 추가</button>
+      <button type="button" class="install-btn" id="installBtn"><span class="install-ico">📲</span><span class="install-label">홈 화면에 추가하기</span></button>
       <p class="install-tip" id="installTip" role="status" aria-live="polite" hidden></p>
     </div>
 
