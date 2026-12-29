@@ -5,22 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121712">
-  <title>🦖 용가리마켓</title>
-  <meta name="description" content="오늘 특가·생활 꿀템, 필요한 것만 바로 열기">
+  <title>용가리마켓 | 겨울 살림, 반려견 용품과 현장 공구</title>
+  <meta name="description" content="창문 외풍, 건조한 방, 자동차 유리 김서림 등 상황별로 겨울용품을 고르는 기준을 살펴보세요. 반려견 용품과 현장 공구도 쿠팡 제휴 링크로 모았습니다.">
   <link rel="canonical" href="https://tls554-ui.github.io/yonggari/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="용가리마켓">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:url" content="https://tls554-ui.github.io/yonggari/">
-  <meta property="og:title" content="🦖 용가리마켓">
-  <meta property="og:description" content="오늘 특가·생활 꿀템, 필요한 것만 바로 열기">
+  <meta property="og:title" content="용가리마켓 | 겨울 살림, 반려견 용품과 현장 공구">
+  <meta property="og:description" content="창문 외풍, 건조한 방, 자동차 유리 김서림 등 상황별로 겨울용품을 고르는 기준을 살펴보세요. 반려견 용품과 현장 공구도 쿠팡 제휴 링크로 모았습니다.">
   <meta property="og:image" content="https://tls554-ui.github.io/yonggari/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="용가리마켓 — 오늘 특가·생활 꿀템">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="🦖 용가리마켓">
-  <meta name="twitter:description" content="오늘 특가·생활 꿀템, 필요한 것만 바로 열기">
+  <meta name="twitter:title" content="용가리마켓 | 겨울 살림, 반려견 용품과 현장 공구">
+  <meta name="twitter:description" content="창문 외풍, 건조한 방, 자동차 유리 김서림 등 상황별로 겨울용품을 고르는 기준을 살펴보세요. 반려견 용품과 현장 공구도 쿠팡 제휴 링크로 모았습니다.">
   <meta name="twitter:image" content="https://tls554-ui.github.io/yonggari/og.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%96%3C/text%3E%3C/svg%3E">
   <link rel="manifest" href="./manifest.json">
@@ -95,6 +95,19 @@
       color: var(--brand);
     }
     .top p { margin: 5px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--quiet); }
+
+    .top .affiliate-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      color: var(--text);
+      background: var(--card);
+      border-left: 3px solid var(--brand);
+      border-radius: 0 10px 10px 0;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.55;
+    }
+    .affiliate-note strong { color: var(--brand); margin-right: .35em; }
 
     /* 2×3 big button grid */
     .shop { display: flex; flex-direction: column; }
@@ -190,6 +203,32 @@
     .item-name { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.32; }
     .item-tip { display: block; font-size: 12px; color: var(--quiet); line-height: 1.35; margin-top: 1px; }
     .item .chev { width: 16px; height: 16px; color: var(--quiet); }
+
+    #p-winter .panel-head { flex-wrap: wrap; }
+    #p-winter .panel-head span { white-space: normal; }
+    .winter-filters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin: 0 0 10px;
+    }
+    .winter-filters button {
+      padding: 6px 3px;
+      min-height: 44px;
+      background: transparent;
+      border: 1px solid var(--track);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .winter-filters button[aria-pressed="true"] { background: var(--brand); color: var(--ground); }
+    .winter-filters button:focus-visible,
+    #p-winter a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    #p-winter [hidden] { display: none; }
+    #p-winter .item-need { display: block; color: var(--brand); font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+    #p-winter .item-tip { font-size: 13px; line-height: 1.45; margin-top: 4px; }
+    #p-winter .item { padding-block: 12px; }
 
     .guide {
       display: flex;
@@ -390,7 +429,7 @@
     .walk-note span { font-size: 13px; color: var(--quiet); }
 
     .foot { padding: 2px 6px 0; text-align: center; }
-    .foot p { margin: 0; font-size: 11.5px; line-height: 1.55; color: var(--quiet); }
+    .foot p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--quiet); }
 
     /* big PWA install (맨 아래, 공정위 문구 바로 위) */
     .install-slim { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin-top: 2px; }
@@ -492,7 +531,8 @@
   <main class="wrap">
     <header class="top">
       <h1>🦖 용가리마켓</h1>
-      <p>오늘 특가·생활 꿀템, 필요한 것만 바로 열기</p>
+      <p>겨울 살림부터 반려견 케어, 현장용품까지 한곳에서 살펴보세요.</p>
+      <p class="affiliate-note"><strong>제휴 안내</strong> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </header>
 
     <section class="shop" aria-label="쇼핑 바로가기">
@@ -529,31 +569,56 @@
           <section class="panel" aria-labelledby="h-winter">
             <div class="panel-head">
               <h2 id="h-winter">겨울 살림</h2>
-              <span>점프스타터·방풍·가습기</span>
+              <span>상품을 누르면 쿠팡으로 이동해요</span>
             </div>
-            <div class="list">
-              <a class="item" href="https://link.coupang.com/a/jPcb4oO124" rel="noopener noreferrer sponsored">
-                <span class="item-text"><span class="item-name">불스원 QUICK 점프스타터 12V 10000mAh</span><span class="item-tip">한파 배터리 방전 대비 · 10000mAh</span></span>
+            <div class="winter-filters" role="group" aria-label="겨울 살림 용도별 보기">
+              <button type="button" data-winter-filter="all" aria-pressed="true" aria-controls="winter-items winter-guide">전체 5</button>
+              <button type="button" data-winter-filter="home" aria-pressed="false" aria-controls="winter-items winter-guide">집 안팎 3</button>
+              <button type="button" data-winter-filter="car" aria-pressed="false" aria-controls="winter-items winter-guide">자동차 2</button>
+            </div>
+            <div class="list" id="winter-items">
+              <a class="item" data-winter-kind="car" href="https://link.coupang.com/a/jPcb4oO124" rel="noopener noreferrer sponsored">
+                <span class="item-text">
+                  <span class="item-need">배터리 방전에 대비할 때</span>
+                  <span class="item-name">불스원 QUICK 점프스타터 12V 10000mAh</span>
+                  <span class="item-tip">차량의 배터리 전압을 확인하고, 내 차가 지원 차종에 포함되는지 보세요.</span>
+                </span>
                 <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
               </a>
-              <a class="item" href="https://link.coupang.com/a/jPcd1WoYcm" rel="noopener noreferrer sponsored">
-                <span class="item-text"><span class="item-name">한일라이프 자석양문형 방수코팅 방풍비닐</span><span class="item-tip">자석으로 붙이는 현관·창문 방풍비닐</span></span>
+              <a class="item" data-winter-kind="home" href="https://link.coupang.com/a/jPcd1WoYcm" rel="noopener noreferrer sponsored">
+                <span class="item-text">
+                  <span class="item-need">현관이나 창문에 외풍이 들 때</span>
+                  <span class="item-name">한일라이프 자석양문형 방수코팅 방풍비닐</span>
+                  <span class="item-tip">붙일 자리를 포함해 가로와 세로를 재고 문이 열리는 방향도 보세요.</span>
+                </span>
                 <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
               </a>
-              <a class="item" href="https://link.coupang.com/a/jPcfsRSi4a" rel="noopener noreferrer sponsored">
-                <span class="item-text"><span class="item-name">국산 동파방지열선 자동전원 센서형 15m</span><span class="item-tip">수도관 동파 예방 · 자동 전원 감지</span></span>
+              <a class="item" data-winter-kind="home" href="https://link.coupang.com/a/jPcfsRSi4a" rel="noopener noreferrer sponsored">
+                <span class="item-text">
+                  <span class="item-need">수도관 동파가 걱정될 때</span>
+                  <span class="item-name">국산 동파방지열선 자동전원 센서형 15m</span>
+                  <span class="item-tip">배관 재질과 노출된 길이를 적어 두고 제품의 사용 조건과 맞는지 확인하세요.</span>
+                </span>
                 <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
               </a>
-              <a class="item" href="https://link.coupang.com/a/jPcguG9k4W" rel="noopener noreferrer sponsored">
-                <span class="item-text"><span class="item-name">끌리젠 올스텐 가열식 대용량 가습기 6L</span><span class="item-tip">가열식·스테인리스 · 6L 대용량</span></span>
+              <a class="item" data-winter-kind="home" href="https://link.coupang.com/a/jPcguG9k4W" rel="noopener noreferrer sponsored">
+                <span class="item-text">
+                  <span class="item-need">방 안이 건조할 때</span>
+                  <span class="item-name">끌리젠 올스텐 가열식 대용량 가습기 6L</span>
+                  <span class="item-tip">물통 용량과 시간당 가습량을 따로 보고, 세척할 때 어느 부분까지 분리되는지 확인하세요.</span>
+                </span>
                 <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
               </a>
-              <a class="item" href="https://link.coupang.com/a/jPchWsbPky" rel="noopener noreferrer sponsored">
-                <span class="item-text"><span class="item-name">더클래스 안티포그 김서림 방지제 120ml 2개</span><span class="item-tip">차량 유리 김서림 방지</span></span>
+              <a class="item" data-winter-kind="car" href="https://link.coupang.com/a/jPchWsbPky" rel="noopener noreferrer sponsored">
+                <span class="item-text">
+                  <span class="item-need">차 유리에 김이 서릴 때</span>
+                  <span class="item-name">더클래스 안티포그 김서림 방지제 120ml 2개</span>
+                  <span class="item-tip">유리에 필름을 붙였다면 해당 필름에 사용할 수 있는지 제품 표시를 확인하세요.</span>
+                </span>
                 <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
               </a>
             </div>
-            <a class="guide" href="https://shinyongseung.tistory.com/entry/겨울철-가습기-고르는-기준-4가지-가습량물탱크-용량세척소음" target="_blank" rel="noopener noreferrer">
+            <a class="guide" id="winter-guide" data-winter-kind="home" href="https://shinyongseung.tistory.com/entry/겨울철-가습기-고르는-기준-4가지-가습량물탱크-용량세척소음" target="_blank" rel="noopener noreferrer">
               <svg class="glyph book" aria-hidden="true"><use href="#glyph-book"></use></svg>
               <span class="guide-text"><span class="guide-kicker">티스토리 가이드</span><span class="guide-title">겨울철 가습기 고르는 기준 4가지 (가습량·물탱크·세척·소음)</span></span>
               <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
@@ -871,7 +936,7 @@
     </div>
 
     <footer class="foot">
-      <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </footer>
   </main>
 
@@ -936,6 +1001,21 @@
             }
           } catch (e) {}
         }, 240);
+      });
+    });
+
+    /* Browse existing winter items without opening an external link. */
+    var winterFilters = document.querySelectorAll('#p-winter [data-winter-filter]');
+    var winterItems = document.querySelectorAll('#p-winter [data-winter-kind]');
+    winterFilters.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var choice = button.getAttribute('data-winter-filter');
+        winterFilters.forEach(function (filter) {
+          filter.setAttribute('aria-pressed', String(filter === button));
+        });
+        winterItems.forEach(function (item) {
+          item.hidden = choice !== 'all' && item.getAttribute('data-winter-kind') !== choice;
+        });
       });
     });
 
