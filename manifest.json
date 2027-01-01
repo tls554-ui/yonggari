@@ -1,16 +1,16 @@
 {
   "id": "./",
-  "name": "용가리마켓 — 특가·생활 꿀템",
+  "name": "용가리마켓 — 오늘의 특가·생필품·생활정보",
   "short_name": "용가리마켓",
-  "description": "오늘 특가·생활 꿀템, 필요한 것만 바로 열기",
+  "description": "오늘의 특가와 생필품, 생활정보를 한곳에서",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#121712",
-  "theme_color": "#121712",
+  "background_color": "#F4F6F9",
+  "theme_color": "#F4F6F9",
   "icons": [
     {
       "src": "./icon-192.png",
