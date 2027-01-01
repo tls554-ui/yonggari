@@ -220,7 +220,6 @@
       text-decoration: none;
       transition: transform 120ms ease-out, background-color 160ms ease-out;
     }
-    .toss-go + .toss-go { margin-top: 8px; }
     .toss-go:active { transform: scale(.97); background: #F2C200; }
     @media (hover: hover) {
       .toss-go:hover { background: #FFE35C; }
@@ -229,6 +228,30 @@
     .toss-go-title { display: block; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
     .toss-go-sub { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 600; line-height: 1.35; color: #4A3F05; }
     .toss-go .chev { width: 18px; height: 18px; color: #141914; }
+    .toss-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+    .toss-cat {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 52px;
+      padding: 10px 10px 10px 12px;
+      border-radius: 14px;
+      background: #FFD83B;
+      border: 1px solid #F2C200;
+      color: #141914;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      text-decoration: none;
+      transition: transform 120ms ease-out, background-color 160ms ease-out;
+    }
+    .toss-cat:active { transform: scale(.97); background: #F2C200; }
+    @media (hover: hover) {
+      .toss-cat:hover { background: #FFE35C; }
+    }
+    .toss-cat .chev { width: 16px; height: 16px; color: #141914; flex: none; }
     .toss-panel .item { padding-block: 12px; }
     .toss-panel .item-need { display: block; color: var(--brand); font-size: 13px; font-weight: 700; margin-bottom: 3px; }
     .toss-panel .item-name { font-size: 15.5px; font-weight: 700; }
@@ -756,20 +779,24 @@
         </span>
         <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
       </a>
-      <a class="toss-go" href="https://toss.shopping/_m/1ib5ss6f" rel="noopener noreferrer sponsored">
-        <span class="toss-go-text">
-          <span class="toss-go-title">토스쇼핑 오늘의 특가</span>
-          <span class="toss-go-sub">오늘의 특가 상품 모아보기</span>
-        </span>
-        <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
-      </a>
-      <a class="toss-go" href="https://toss.shopping/_m/ry8ajvxk" rel="noopener noreferrer sponsored">
-        <span class="toss-go-text">
-          <span class="toss-go-title">토스쇼핑 신선식품</span>
-          <span class="toss-go-sub">신선식품 특가 모아보기</span>
-        </span>
-        <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
-      </a>
+      <div class="toss-cats">
+        <a class="toss-cat" href="https://toss.shopping/_m/1ib5ss6f" rel="noopener noreferrer sponsored">
+          <span>토스쇼핑 오늘의 특가</span>
+          <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </a>
+        <a class="toss-cat" href="https://toss.shopping/_m/hnzuyZQ6" rel="noopener noreferrer sponsored">
+          <span>토스쇼핑 최저가</span>
+          <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </a>
+        <a class="toss-cat" href="https://toss.shopping/_m/ry8ajvxk" rel="noopener noreferrer sponsored">
+          <span>토스쇼핑 신선식품</span>
+          <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </a>
+        <a class="toss-cat" href="https://toss.shopping/_m/bXawvVkj" rel="noopener noreferrer sponsored">
+          <span>토스쇼핑 뷰티</span>
+          <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </a>
+      </div>
       <div class="list">
         <a class="item" href="https://toss.shopping/_m/TzOuH4ee" rel="noopener noreferrer sponsored">
           <span class="item-text">
