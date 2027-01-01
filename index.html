@@ -204,6 +204,25 @@
     .item-tip { display: block; font-size: 12px; color: var(--quiet); line-height: 1.35; margin-top: 1px; }
     .item .chev { width: 16px; height: 16px; color: var(--quiet); }
 
+    /* 토스쇼핑 특가 (토스쇼핑 쉐어링크) */
+    .toss-panel { margin-top: 0; }
+    .toss-panel .list { grid-template-columns: minmax(0, 1fr); }
+    .toss-panel .item { padding-block: 12px; }
+    .toss-panel .item-need { display: block; color: var(--brand); font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+    .toss-panel .item-name { font-size: 15.5px; font-weight: 700; }
+    .toss-panel .item-tip { font-size: 12.5px; line-height: 1.45; margin-top: 3px; }
+    .toss-note {
+      margin: 10px 2px 0;
+      padding: 9px 11px;
+      border-left: 3px solid var(--brand);
+      border-radius: 0 10px 10px 0;
+      background: var(--fill);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.55;
+    }
+
     #p-winter .panel-head { flex-wrap: wrap; }
     #p-winter .panel-head span { white-space: normal; }
     .winter-filters {
@@ -700,6 +719,25 @@
           </section>
         </div>
       </div>
+    </section>
+
+    <!-- 토스쇼핑 특가 (토스쇼핑 쉐어링크) -->
+    <section class="panel toss-panel" aria-labelledby="h-toss">
+      <div class="panel-head">
+        <h2 id="h-toss">토스쇼핑 특가</h2>
+        <span>생활·생필품</span>
+      </div>
+      <div class="list">
+        <a class="item" href="https://toss.shopping/_m/TzOuH4ee" rel="noopener noreferrer sponsored">
+          <span class="item-text">
+            <span class="item-need">토스쇼핑 쉐어링크</span>
+            <span class="item-name">스파클 생수, 무라벨, 2L, 24개</span>
+            <span class="item-tip">누르면 토스쇼핑으로 이동해요</span>
+          </span>
+          <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </a>
+      </div>
+      <p class="toss-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </section>
 
     <!-- 슬림 접이식 도구 -->
