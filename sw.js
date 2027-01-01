@@ -5,7 +5,7 @@
  */
 'use strict';
 
-var CACHE = 'yonggari-v3';
+var CACHE = 'yonggari-v4';
 var SCOPE = new URL('./', self.location.href).pathname;
 var CORE = ['./', './manifest.webmanifest', './favicon.png', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
