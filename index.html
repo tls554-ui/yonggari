@@ -439,8 +439,13 @@
     .toss-panel .item:active { background: #F2F7FF; box-shadow: 0 1px 0 #DCE7F8; }
     .toss-panel .item-need { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--toss-soft); color: var(--toss); font-size: 12px; margin-bottom: 5px; }
     .toss-panel .item-name { font-size: 16px; }
+    .toss-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .toss-price .now { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--toss); }
+    .toss-price .off { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--toss); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+    .toss-price .was { font-size: 12.5px; font-weight: 600; color: var(--faint); text-decoration: line-through; }
     .toss-panel .item-tip { font-size: 13px; }
     .toss-panel .item .chev { background: var(--toss-soft); color: var(--toss); }
+    .toss-date { margin: 8px 2px 0; font-size: 12px; font-weight: 500; color: var(--faint); line-height: 1.5; }
     .toss-note { margin: 12px 2px 0; padding: 10px 12px; border-radius: 12px; background: #F7F8FA; border: 1px solid #EEF1F4; color: var(--quiet); font-size: 12.5px; font-weight: 500; line-height: 1.55; }
 
     #p-winter .panel-head { flex-wrap: wrap; }
@@ -968,7 +973,8 @@
           <span class="item-text">
             <span class="item-need">토스쇼핑 쉐어링크</span>
             <span class="item-name">스파클 생수, 무라벨, 2L, 24개</span>
-            <span class="item-tip">누르면 토스쇼핑으로 이동해요</span>
+            <span class="toss-price"><strong class="now">11,990원</strong><span class="off">40% 할인</span><span class="was">20,000원</span></span>
+            <span class="item-tip">개당 약 500원 · 100ml당 25원</span>
           </span>
           <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
         </a>
@@ -976,11 +982,13 @@
           <span class="item-text">
             <span class="item-need">토스쇼핑 쉐어링크</span>
             <span class="item-name">농심 신라면, 120g, 20개</span>
-            <span class="item-tip">누르면 토스쇼핑으로 이동해요</span>
+            <span class="toss-price"><strong class="now">14,454원</strong><span class="off">12% 할인</span><span class="was">16,610원</span></span>
+            <span class="item-tip">개당 약 723원 · 100g당 602원</span>
           </span>
           <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
         </a>
       </div>
+      <p class="toss-date">※ 2027-01-01 확인가 · 가격 변동 가능 · 토스쇼핑 앱·회원 조건에 따라 다를 수 있어요</p>
       <p class="toss-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </section>
 
