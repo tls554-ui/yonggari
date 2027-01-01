@@ -301,7 +301,8 @@
     .shorts-panel .panel-head h2 { font-size: 17.5px; }
     .shorts-go {
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      align-items: stretch;
       gap: 12px;
       min-height: 88px;
       padding: 14px;
@@ -320,15 +321,18 @@
       align-items: center;
       justify-content: center;
       flex: none;
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: var(--coupang);
+      min-width: 70px;
+      height: 70px;
+      padding: 0 8px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #E93B3E, var(--coupang));
       color: #fff;
-      font-size: 19px;
+      font-size: 25px;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      box-shadow: 0 2px 0 #A8171A;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      white-space: nowrap;
+      box-shadow: 0 3px 0 #A8171A;
     }
     .shorts-text { flex: 1; min-width: 0; display: block; }
     .shorts-kicker { display: block; font-size: 12.5px; font-weight: 800; color: var(--coupang); letter-spacing: -0.01em; margin-bottom: 2px; }
@@ -353,7 +357,7 @@
     .shorts-go-pill::after { content: "›"; font-size: 17px; line-height: 1; margin-top: -2px; }
     @media (max-width: 360px) {
       .shorts-go { gap: 9px; padding: 12px; }
-      .shorts-no { width: 40px; height: 40px; border-radius: 12px; font-size: 17px; }
+      .shorts-no { min-width: 60px; height: 60px; border-radius: 16px; font-size: 22px; }
       .shorts-title { font-size: 15px; }
       .shorts-go-pill { padding: 7px 9px; font-size: 13px; }
     }
@@ -796,6 +800,234 @@
       .row-title { font-size: 14px; }
       .row-sub { font-size: 11.5px; }
     }
+    /* ---------- finder: 번호·상품명 검색창 + 상단 탭 ---------- */
+    .searchbar {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 60;
+      margin: 0 -16px;
+      padding: 8px 16px 10px;
+      background: var(--ground);
+      transition: box-shadow 180ms ease-out;
+    }
+    .searchbar.is-stuck { box-shadow: 0 14px 18px -14px rgb(16 24 40 / .38); }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 60px;
+      padding: 0 6px 0 14px;
+      background: #fff;
+      border: 2px solid #C7D1DE;
+      border-radius: 18px;
+      box-shadow: 0 4px 0 #DCE2EA, 0 10px 20px rgb(16 24 40 / .08);
+      transition: border-color 140ms ease-out, box-shadow 140ms ease-out;
+    }
+    .search-box:focus-within { border-color: var(--toss); box-shadow: 0 4px 0 #BFD6FF, 0 0 0 4px rgb(0 100 255 / .14); }
+    .search-ico { width: 22px; height: 22px; color: var(--quiet); stroke-width: 2.4; }
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      height: 54px;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .search-input::placeholder { color: #66707D; font-weight: 600; opacity: 1; }
+    .search-clear {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: none;
+      width: 46px;
+      height: 46px;
+      margin: 0;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 50%;
+      background: #E8EDF3;
+      color: #3E4A59;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background-color 140ms ease-out;
+    }
+    .search-clear:active { transform: scale(.94); background: #DAE1EA; }
+    .search-clear:focus-visible { outline: 2px solid var(--toss); outline-offset: 2px; }
+    .search-clear .glyph { width: 22px; height: 22px; stroke-width: 2.6; }
+    .search-clear[hidden] { display: none; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      min-width: 0;
+    }
+    .tabs[hidden] { display: none !important; }
+    @media (min-width: 560px) { .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .tab {
+      -webkit-appearance: none;
+      appearance: none;
+      min-width: 0;
+      min-height: 50px;
+      margin: 0;
+      padding: 6px 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--quiet);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #DDE3EA;
+      transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out, box-shadow 140ms ease-out;
+    }
+    .tab:active { transform: translateY(2px); box-shadow: 0 1px 0 #DDE3EA; }
+    .tab:focus-visible { outline: 2px solid var(--toss); outline-offset: 2px; }
+    .tab[aria-pressed="true"] { background: var(--key); border-color: var(--key); color: #fff; box-shadow: 0 3px 0 #0B1017; }
+    .tab[aria-pressed="true"]:active { box-shadow: 0 1px 0 #0B1017; }
+    @media (hover: hover) { .tab[aria-pressed="false"]:hover { background: #F7F9FC; color: var(--text); } }
+    @media (max-width: 350px) { .tab { font-size: 13.5px; padding: 6px 4px; } }
+
+    [data-group][hidden] { display: none !important; }
+
+    /* ---------- search results ---------- */
+    .search-results { display: flex; flex-direction: column; gap: 12px; }
+    .search-results[hidden] { display: none !important; }
+    .sr-head { display: flex; align-items: center; gap: 8px; margin: 2px 3px 0; }
+    .sr-head h2 { margin: 0; font-size: 17.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+    .sr-count { margin-left: auto; padding: 3px 11px; border-radius: 999px; background: var(--toss-soft); color: var(--toss); font-size: 13px; font-weight: 800; line-height: 1.3; white-space: nowrap; }
+    .sr-list { display: flex; flex-direction: column; gap: 10px; }
+    .sr-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      min-height: 88px;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1.5px solid #E1E6EC;
+      background: #fff;
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: 0 4px 0 #DFE4EA, 0 10px 18px rgb(16 24 40 / .06);
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+    }
+    .sr-card[hidden] { display: none !important; }
+    .sr-card:active { transform: translateY(3px); box-shadow: 0 1px 0 #DFE4EA; }
+    .sr-card:focus-visible { outline: 2px solid var(--toss); outline-offset: 2px; }
+    .sr-card.sr-shorts { border-color: #FFC9CB; background: linear-gradient(180deg, #FFF7F7, #FFEFF0); box-shadow: 0 4px 0 #F3B6B8, 0 10px 20px rgb(229 37 40 / .14); }
+    .sr-card.sr-shorts:active { box-shadow: 0 1px 0 #F3B6B8; }
+    .sr-card.sr-toss { border-color: #C9DEFF; background: linear-gradient(180deg, #FFFFFF, #F3F8FF); box-shadow: 0 4px 0 #C9DEFF, 0 10px 20px rgb(0 100 255 / .10); }
+    .sr-card.sr-toss:active { box-shadow: 0 1px 0 #C9DEFF; }
+    @media (hover: hover) { .sr-card:hover { filter: brightness(.985); } }
+    .sr-no {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 76px;
+      height: 76px;
+      padding: 0 8px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #E93B3E, var(--coupang));
+      color: #fff;
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      white-space: nowrap;
+      box-shadow: 0 3px 0 #A8171A;
+    }
+    .sr-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .sr-kick { font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; color: var(--coupang); }
+    .sr-toss .sr-kick { color: var(--toss); }
+    .sr-name { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; color: var(--text); }
+    .sr-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--quiet); }
+    .sr-go {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: var(--coupang);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      white-space: nowrap;
+      box-shadow: 0 2px 0 #A8171A;
+    }
+    .sr-toss .sr-go { background: var(--toss); box-shadow: 0 2px 0 #003E9E; }
+    .sr-go::after { content: "›"; font-size: 17px; line-height: 1; margin-top: -2px; }
+    .sr-empty {
+      margin: 0;
+      padding: 26px 18px;
+      border-radius: 18px;
+      border: 1.5px dashed #C7D1DE;
+      background: #fff;
+      text-align: center;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .sr-empty[hidden] { display: none; }
+    @media (max-width: 360px) {
+      .sr-no { min-width: 64px; height: 64px; font-size: 23px; border-radius: 16px; }
+      .sr-name { font-size: 15px; }
+      .sr-go { padding: 8px 10px; font-size: 13px; }
+      .sr-card { gap: 9px; padding: 12px; }
+    }
+
+    /* ---------- 쇼츠 별난꿀템 02~10번 곧 연결 슬롯 ---------- */
+    .shorts-soon { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .shorts-panel.is-tab .shorts-soon { display: grid; }
+    .soon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      min-width: 0;
+      min-height: 54px;
+      padding: 7px 4px;
+      border-radius: 12px;
+      border: 1.5px dashed #E3B6B8;
+      background: #FFF9F9;
+      line-height: 1.15;
+    }
+    .soon-no { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: #A33A3E; }
+    .soon-state { font-size: 11.5px; font-weight: 700; color: #6F5A5B; }
+    .shorts-more { margin: 10px 2px 0; text-align: center; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--quiet); }
+
+    /* ---------- 쇼츠 01번 카드: 번호 배지 + 제목 / 안내 + 열기 ---------- */
+    .shorts-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .shorts-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+    .shorts-foot .shorts-sub { margin-top: 0; }
+
+    /* 접이식 도구 열 때 고정 검색창 높이만큼 아래로 내려 보여 준다 */
+    .fold, .tool-btn { scroll-margin-top: 98px; }
   </style>
 </head>
 <body>
@@ -809,6 +1041,8 @@
     <symbol id="glyph-grid" viewBox="0 0 24 24" fill="none"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
     <symbol id="glyph-heart" viewBox="0 0 24 24" fill="none"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol>
     <symbol id="glyph-share" viewBox="0 0 24 24" fill="none"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></symbol>
+    <symbol id="glyph-x" viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="glyph-search" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
   </svg>
 
   <main class="wrap">
@@ -823,7 +1057,348 @@
       </button>
     </header>
 
-    <section class="brands" aria-label="브랜드 바로가기">
+    <div class="searchbar" id="searchbar" role="search">
+      <div class="search-box">
+        <svg class="glyph search-ico" aria-hidden="true"><use href="#glyph-search"></use></svg>
+        <input class="search-input" id="noSearch" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="번호(예: 1, 01) 또는 상품명 검색…" aria-label="번호 또는 상품명 검색">
+        <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden>
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="tabs" id="tabs" aria-label="용가리마켓 구분">
+      <button type="button" class="tab" data-tab="all" aria-pressed="true">전체</button>
+      <button type="button" class="tab" data-tab="shorts" aria-pressed="false">🔥 쇼츠 별난꿀템</button>
+      <button type="button" class="tab" data-tab="toss" aria-pressed="false">토스쇼핑</button>
+      <button type="button" class="tab" data-tab="coupang" aria-pressed="false">쿠팡 꿀템</button>
+    </nav>
+
+    <section class="search-results" id="searchResults" aria-label="검색 결과" hidden>
+      <div class="sr-head">
+        <h2 id="srTitle">번호 검색 결과</h2>
+        <span class="sr-count" id="srCount" aria-live="polite">0개</span>
+      </div>
+      <div class="sr-list" id="srList">
+        <a class="sr-card sr-shorts" href="https://link.coupang.com/a/jXqI5TJ5Lo" rel="noopener noreferrer sponsored" data-no="01" data-name="나나봉봉 코코넛오일 고양이 강아지 코밤" data-tags="쇼츠 별난꿀템 강아지 발바닥 보습 코밤 강아지 발바닥 보습">
+          <span class="sr-no" aria-hidden="true">01번</span>
+          <span class="sr-body">
+            <span class="sr-kick">🔥 쇼츠 별난꿀템</span>
+            <span class="sr-name">나나봉봉 코코넛오일 고양이 강아지 코밤</span>
+            <span class="sr-sub">강아지 발바닥 보습 · 유튜브 쇼츠에서 소개한 상품</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-toss" href="https://toss.shopping/_m/vqOYvS0C" rel="noopener noreferrer sponsored" data-name="토스쇼핑 홈" data-tags="토스쇼핑 홈 바로가기">
+          <span class="sr-body">
+            <span class="sr-kick">토스쇼핑</span>
+            <span class="sr-name">토스쇼핑 홈</span>
+            <span class="sr-sub">가격은 낮게 기준은 높게, 믿음직한 토스쇼핑</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-toss" href="https://toss.shopping/_m/1ib5ss6f" rel="noopener noreferrer sponsored" data-name="오늘의 특가" data-tags="토스쇼핑 카테고리 오늘의 특가">
+          <span class="sr-body">
+            <span class="sr-kick">토스쇼핑 · 카테고리</span>
+            <span class="sr-name">오늘의 특가</span>
+            <span class="sr-sub">토스쇼핑 카테고리 바로가기</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-toss" href="https://toss.shopping/_m/hnzuyZQ6" rel="noopener noreferrer sponsored" data-name="최저가" data-tags="토스쇼핑 카테고리 최저가">
+          <span class="sr-body">
+            <span class="sr-kick">토스쇼핑 · 카테고리</span>
+            <span class="sr-name">최저가</span>
+            <span class="sr-sub">토스쇼핑 카테고리 바로가기</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-toss" href="https://toss.shopping/_m/ry8ajvxk" rel="noopener noreferrer sponsored" data-name="신선식품" data-tags="토스쇼핑 카테고리 신선식품">
+          <span class="sr-body">
+            <span class="sr-kick">토스쇼핑 · 카테고리</span>
+            <span class="sr-name">신선식품</span>
+            <span class="sr-sub">토스쇼핑 카테고리 바로가기</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-toss" href="https://toss.shopping/_m/bXawvVkj" rel="noopener noreferrer sponsored" data-name="뷰티" data-tags="토스쇼핑 카테고리 뷰티">
+          <span class="sr-body">
+            <span class="sr-kick">토스쇼핑 · 카테고리</span>
+            <span class="sr-name">뷰티</span>
+            <span class="sr-sub">토스쇼핑 카테고리 바로가기</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-toss" href="https://toss.shopping/_m/TzOuH4ee" rel="noopener noreferrer sponsored" data-name="스파클 생수, 무라벨, 2L, 24개" data-tags="생수 물 미네랄워터 생필품">
+          <span class="sr-body">
+            <span class="sr-kick">토스쇼핑 쉐어링크</span>
+            <span class="sr-name">스파클 생수, 무라벨, 2L, 24개</span>
+            <span class="sr-sub">11,990원 · 40% 할인</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-toss" href="https://toss.shopping/_m/Hej0pzbe" rel="noopener noreferrer sponsored" data-name="농심 신라면, 120g, 20개" data-tags="라면 신라면 농심 분식 생필품">
+          <span class="sr-body">
+            <span class="sr-kick">토스쇼핑 쉐어링크</span>
+            <span class="sr-name">농심 신라면, 120g, 20개</span>
+            <span class="sr-sub">14,454원 · 12% 할인</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jKcL59GTQW" rel="noopener noreferrer sponsored" data-name="오늘의 특가" data-tags="쿠팡 인기 바로가기 오늘의 특가">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 인기 바로가기</span>
+            <span class="sr-name">오늘의 특가</span>
+            <span class="sr-sub">쿠팡 인기 바로가기</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jKcNCjusA8" rel="noopener noreferrer sponsored" data-name="쿠팡바로 특가" data-tags="쿠팡 인기 바로가기 쿠팡바로 특가">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 인기 바로가기</span>
+            <span class="sr-name">쿠팡바로 특가</span>
+            <span class="sr-sub">쿠팡 인기 바로가기</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jKcVGWqngy" rel="noopener noreferrer sponsored" data-name="여행·숙박" data-tags="쿠팡 인기 바로가기 여행·숙박">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 인기 바로가기</span>
+            <span class="sr-name">여행·숙박</span>
+            <span class="sr-sub">쿠팡 인기 바로가기</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jPcb4oO124" rel="noopener noreferrer sponsored" data-name="불스원 QUICK 점프스타터 12V 10000mAh" data-tags="배터리 방전에 대비할 때 차량의 배터리 전압을 확인하고, 내 차가 지원 차종에 포함되는지 보세요. 겨울 살림">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 꿀템 · 겨울 살림</span>
+            <span class="sr-name">불스원 QUICK 점프스타터 12V 10000mAh</span>
+            <span class="sr-sub">차량의 배터리 전압을 확인하고, 내 차가 지원 차종에 포함되는지 보세요.</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jPcd1WoYcm" rel="noopener noreferrer sponsored" data-name="한일라이프 자석양문형 방수코팅 방풍비닐" data-tags="현관이나 창문에 외풍이 들 때 붙일 자리를 포함해 가로와 세로를 재고 문이 열리는 방향도 보세요. 겨울 살림">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 꿀템 · 겨울 살림</span>
+            <span class="sr-name">한일라이프 자석양문형 방수코팅 방풍비닐</span>
+            <span class="sr-sub">붙일 자리를 포함해 가로와 세로를 재고 문이 열리는 방향도 보세요.</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jPcfsRSi4a" rel="noopener noreferrer sponsored" data-name="국산 동파방지열선 자동전원 센서형 15m" data-tags="수도관 동파가 걱정될 때 배관 재질과 노출된 길이를 적어 두고 제품의 사용 조건과 맞는지 확인하세요. 겨울 살림">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 꿀템 · 겨울 살림</span>
+            <span class="sr-name">국산 동파방지열선 자동전원 센서형 15m</span>
+            <span class="sr-sub">배관 재질과 노출된 길이를 적어 두고 제품의 사용 조건과 맞는지 확인하세요.</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jPcguG9k4W" rel="noopener noreferrer sponsored" data-name="끌리젠 올스텐 가열식 대용량 가습기 6L" data-tags="방 안이 건조할 때 물통 용량과 시간당 가습량을 따로 보고, 세척할 때 어느 부분까지 분리되는지 확인하세요. 겨울 살림">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 꿀템 · 겨울 살림</span>
+            <span class="sr-name">끌리젠 올스텐 가열식 대용량 가습기 6L</span>
+            <span class="sr-sub">물통 용량과 시간당 가습량을 따로 보고, 세척할 때 어느 부분까지 분리되는지 확인하세요.</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jPchWsbPky" rel="noopener noreferrer sponsored" data-name="더클래스 안티포그 김서림 방지제 120ml 2개" data-tags="차 유리에 김이 서릴 때 유리에 필름을 붙였다면 해당 필름에 사용할 수 있는지 제품 표시를 확인하세요. 겨울 살림">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 꿀템 · 겨울 살림</span>
+            <span class="sr-name">더클래스 안티포그 김서림 방지제 120ml 2개</span>
+            <span class="sr-sub">유리에 필름을 붙였다면 해당 필름에 사용할 수 있는지 제품 표시를 확인하세요.</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jPcp570Q0q" rel="noopener noreferrer sponsored" data-name="탐사 실속형 배변패드 100매" data-tags="매일 쓰는 대용량 배변패드 반려견 강아지 케어">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 꿀템 · 반려견 케어</span>
+            <span class="sr-name">탐사 실속형 배변패드 100매</span>
+            <span class="sr-sub">매일 쓰는 대용량 배변패드</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jPcoYjzYnk" rel="noopener noreferrer sponsored" data-name="라비앙독 수컷 안심 기저귀 소형 100매" data-tags="수컷 마킹용 안심 기저귀 반려견 강아지 케어">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 꿀템 · 반려견 케어</span>
+            <span class="sr-name">라비앙독 수컷 안심 기저귀 소형 100매</span>
+            <span class="sr-sub">수컷 마킹용 안심 기저귀</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jPcq8tJZ8u" rel="noopener noreferrer sponsored" data-name="댕이수랏간 침향 관절쌩쌩 관절영양제 100g" data-tags="노령견 관절 영양 보조 반려견 강아지 케어">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 꿀템 · 반려견 케어</span>
+            <span class="sr-name">댕이수랏간 침향 관절쌩쌩 관절영양제 100g</span>
+            <span class="sr-sub">노령견 관절 영양 보조</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jPcsmtQcmW" rel="noopener noreferrer sponsored" data-name="독스랩 강아지 패딩 하네스 산책 조끼" data-tags="겨울 산책 보온 하네스 반려견 강아지 케어">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 꿀템 · 반려견 케어</span>
+            <span class="sr-name">독스랩 강아지 패딩 하네스 산책 조끼</span>
+            <span class="sr-sub">겨울 산책 보온 하네스</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jPctE6ggge" rel="noopener noreferrer sponsored" data-name="닥터블랭크 강아지 발바닥 풋 케어 밤 7.5g" data-tags="제설제·건조한 발바닥 보호 반려견 강아지 케어">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 꿀템 · 반려견 케어</span>
+            <span class="sr-name">닥터블랭크 강아지 발바닥 풋 케어 밤 7.5g</span>
+            <span class="sr-sub">제설제·건조한 발바닥 보호</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jPcuQxufjU" rel="noopener noreferrer sponsored" data-name="엔에스아이알 모버 ES1 열화상카메라 C타입" data-tags="결로·단열 하자 점검 · C타입 연결 공구 측정">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 꿀템 · 공구·측정</span>
+            <span class="sr-name">엔에스아이알 모버 ES1 열화상카메라 C타입</span>
+            <span class="sr-sub">결로·단열 하자 점검 · C타입 연결</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jPcykQr5bg" rel="noopener noreferrer sponsored" data-name="보쉬 GLM400 레이저 거리측정기 40m" data-tags="실내외 거리 측정 · 40m 공구 측정">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 꿀템 · 공구·측정</span>
+            <span class="sr-name">보쉬 GLM400 레이저 거리측정기 40m</span>
+            <span class="sr-sub">실내외 거리 측정 · 40m</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jPcAa6Eh4K" rel="noopener noreferrer sponsored" data-name="크오민 그린레드 4D 레이저레벨기 세트" data-tags="수평·수직 4D 레이저레벨기 공구 측정">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 꿀템 · 공구·측정</span>
+            <span class="sr-name">크오민 그린레드 4D 레이저레벨기 세트</span>
+            <span class="sr-sub">수평·수직 4D 레이저레벨기</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jPcBlW8xP2" rel="noopener noreferrer sponsored" data-name="삼성전자 외장SSD T7 Shield 1TB 블랙" data-tags="도면·렌더링 백업용 1TB 공구 측정">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 꿀템 · 공구·측정</span>
+            <span class="sr-name">삼성전자 외장SSD T7 Shield 1TB 블랙</span>
+            <span class="sr-sub">도면·렌더링 백업용 1TB</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jKcQMnYcyO" rel="noopener noreferrer sponsored" data-name="쿠팡 홈" data-tags="쿠팡 인기 카테고리 공식 코너 쿠팡 홈 전체 인기·추천 상품">
+          <span class="sr-body">
+            <span class="sr-kick">인기 카테고리 · 쿠팡 공식 코너</span>
+            <span class="sr-name">쿠팡 홈</span>
+            <span class="sr-sub">전체 인기·추천 상품</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jKcL59GTQW" rel="noopener noreferrer sponsored" data-name="골드박스" data-tags="쿠팡 인기 카테고리 공식 코너 골드박스 오늘의 특가">
+          <span class="sr-body">
+            <span class="sr-kick">인기 카테고리 · 쿠팡 공식 코너</span>
+            <span class="sr-name">골드박스</span>
+            <span class="sr-sub">오늘의 특가</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jKcNCjusA8" rel="noopener noreferrer sponsored" data-name="로켓배송" data-tags="쿠팡 인기 카테고리 공식 코너 로켓배송 빠른 배송 모음">
+          <span class="sr-body">
+            <span class="sr-kick">인기 카테고리 · 쿠팡 공식 코너</span>
+            <span class="sr-name">로켓배송</span>
+            <span class="sr-sub">빠른 배송 모음</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jKcRubfdlI" rel="noopener noreferrer sponsored" data-name="로켓프레시" data-tags="쿠팡 인기 카테고리 공식 코너 로켓프레시 신선식품·새벽 장보기">
+          <span class="sr-body">
+            <span class="sr-kick">인기 카테고리 · 쿠팡 공식 코너</span>
+            <span class="sr-name">로켓프레시</span>
+            <span class="sr-sub">신선식품·새벽 장보기</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jKcShRkzLM" rel="noopener noreferrer sponsored" data-name="로켓와우" data-tags="쿠팡 인기 카테고리 공식 코너 로켓와우 와우 멤버십 혜택">
+          <span class="sr-body">
+            <span class="sr-kick">인기 카테고리 · 쿠팡 공식 코너</span>
+            <span class="sr-name">로켓와우</span>
+            <span class="sr-sub">와우 멤버십 혜택</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jKcS5WGeLA" rel="noopener noreferrer sponsored" data-name="로켓직구" data-tags="쿠팡 인기 카테고리 공식 코너 로켓직구 해외 인기 직구 상품">
+          <span class="sr-body">
+            <span class="sr-kick">인기 카테고리 · 쿠팡 공식 코너</span>
+            <span class="sr-name">로켓직구</span>
+            <span class="sr-sub">해외 인기 직구 상품</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jKcTF5HkGW" rel="noopener noreferrer sponsored" data-name="여성패션" data-tags="쿠팡 인기 카테고리 공식 코너 여성패션 의류·잡화 특가">
+          <span class="sr-body">
+            <span class="sr-kick">인기 카테고리 · 쿠팡 공식 코너</span>
+            <span class="sr-name">여성패션</span>
+            <span class="sr-sub">의류·잡화 특가</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jKcUh7UIxg" rel="noopener noreferrer sponsored" data-name="남성패션" data-tags="쿠팡 인기 카테고리 공식 코너 남성패션 데일리·방한 의류">
+          <span class="sr-body">
+            <span class="sr-kick">인기 카테고리 · 쿠팡 공식 코너</span>
+            <span class="sr-name">남성패션</span>
+            <span class="sr-sub">데일리·방한 의류</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jKcUZuQPIq" rel="noopener noreferrer sponsored" data-name="베이비패션" data-tags="쿠팡 인기 카테고리 공식 코너 베이비패션 유아·아동 의류">
+          <span class="sr-body">
+            <span class="sr-kick">인기 카테고리 · 쿠팡 공식 코너</span>
+            <span class="sr-name">베이비패션</span>
+            <span class="sr-sub">유아·아동 의류</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jKcVGWqngy" rel="noopener noreferrer sponsored" data-name="쿠팡 트래블" data-tags="쿠팡 인기 카테고리 공식 코너 쿠팡 트래블 온천·호캉스·티켓 특가">
+          <span class="sr-body">
+            <span class="sr-kick">인기 카테고리 · 쿠팡 공식 코너</span>
+            <span class="sr-name">쿠팡 트래블</span>
+            <span class="sr-sub">온천·호캉스·티켓 특가</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jPbvqEzZZc" rel="noopener noreferrer sponsored" data-name="플럼바고 양양" data-tags="겨울 양양 바다 호캉스 겨울 숙박 호텔 리조트 특가">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 꿀템 · 겨울 숙박 특가</span>
+            <span class="sr-name">플럼바고 양양</span>
+            <span class="sr-sub">겨울 양양 바다 호캉스</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jPbxpzuP12" rel="noopener noreferrer sponsored" data-name="여수 라테라스 호텔&amp;리조트 단독특가" data-tags="여수 호캉스 · 단독특가 겨울 숙박 호텔 리조트 특가">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 꿀템 · 겨울 숙박 특가</span>
+            <span class="sr-name">여수 라테라스 호텔&amp;리조트 단독특가</span>
+            <span class="sr-sub">여수 호캉스 · 단독특가</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jPbzm72aKi" rel="noopener noreferrer sponsored" data-name="신신호텔 제주이스턴" data-tags="제주 가성비 호텔 겨울 숙박 호텔 리조트 특가">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 꿀템 · 겨울 숙박 특가</span>
+            <span class="sr-name">신신호텔 제주이스턴</span>
+            <span class="sr-sub">제주 가성비 호텔</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+        <a class="sr-card sr-coupang" href="https://link.coupang.com/a/jPcnC38LeK" rel="noopener noreferrer sponsored" data-name="제주신화월드 신화관 겨울 스카이풀·워터파크 특가" data-tags="스카이풀·워터파크 겨울 특가 겨울 숙박 호텔 리조트 특가">
+          <span class="sr-body">
+            <span class="sr-kick">쿠팡 꿀템 · 겨울 숙박 특가</span>
+            <span class="sr-name">제주신화월드 신화관 겨울 스카이풀·워터파크 특가</span>
+            <span class="sr-sub">스카이풀·워터파크 겨울 특가</span>
+          </span>
+          <span class="sr-go" aria-hidden="true">열기</span>
+        </a>
+      </div>
+      <p class="sr-empty" id="srEmptyNum" hidden>아직 준비 중인 번호예요! 곧 올라옵니다.</p>
+      <p class="sr-empty" id="srEmptyName" hidden>찾는 상품이 없어요. 번호(예: 1)나 다른 상품명으로 검색해 보세요.</p>
+    </section>
+
+    <section class="brands" data-group="all" aria-label="브랜드 바로가기">
       <a class="brand-card coupang" href="https://link.coupang.com/a/jKcQMnYcyO" rel="noopener noreferrer sponsored">
         <span class="brand-name">쿠팡</span>
         <span class="brand-sub">오늘의 특가 · 로켓배송</span>
@@ -836,25 +1411,41 @@
       </a>
     </section>
 
-    <p class="affiliate-note"><strong>제휴 안내</strong> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="affiliate-note" data-group="all coupang"><strong>제휴 안내</strong> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 
-    <section class="shorts-panel" aria-labelledby="h-shorts">
+    <section class="shorts-panel" data-group="all shorts" aria-labelledby="h-shorts">
       <div class="panel-head">
-        <h2 id="h-shorts"><span class="shorts-badge">쇼츠 01</span>쇼츠 소개 상품</h2>
-        <span>유튜브 쇼츠 1호</span>
+        <h2 id="h-shorts"><span class="shorts-badge">🔥 쇼츠</span>별난꿀템</h2>
+        <span>01~10번 · 순차 추가</span>
       </div>
-      <a class="shorts-go" href="https://link.coupang.com/a/jXqI5TJ5Lo" rel="noopener noreferrer sponsored">
-        <span class="shorts-no" aria-hidden="true">01</span>
-        <span class="shorts-text">
-          <span class="shorts-kicker">쇼츠 01 · 강아지 발바닥 보습</span>
-          <span class="shorts-title">01 · 나나봉봉 코코넛오일 강아지 코밤 발바닥 보습제</span>
-          <span class="shorts-sub">유튜브 쇼츠에서 소개한 상품 · 누르면 쿠팡으로 이동해요</span>
+      <a class="shorts-go" data-no="01" href="https://link.coupang.com/a/jXqI5TJ5Lo" rel="noopener noreferrer sponsored">
+        <span class="shorts-main">
+          <span class="shorts-no" aria-hidden="true">01번</span>
+          <span class="shorts-text">
+            <span class="shorts-kicker">강아지 발바닥 보습</span>
+            <span class="shorts-title">나나봉봉 코코넛오일 고양이 강아지 코밤</span>
+          </span>
         </span>
-        <span class="shorts-go-pill">열기</span>
+        <span class="shorts-foot">
+          <span class="shorts-sub">유튜브 쇼츠에서 소개한 상품</span>
+          <span class="shorts-go-pill">열기</span>
+        </span>
       </a>
+      <div class="shorts-soon" aria-label="곧 연결되는 번호 02번부터 10번">
+        <span class="soon"><span class="soon-no">02</span><span class="soon-state">곧 연결</span></span>
+        <span class="soon"><span class="soon-no">03</span><span class="soon-state">곧 연결</span></span>
+        <span class="soon"><span class="soon-no">04</span><span class="soon-state">곧 연결</span></span>
+        <span class="soon"><span class="soon-no">05</span><span class="soon-state">곧 연결</span></span>
+        <span class="soon"><span class="soon-no">06</span><span class="soon-state">곧 연결</span></span>
+        <span class="soon"><span class="soon-no">07</span><span class="soon-state">곧 연결</span></span>
+        <span class="soon"><span class="soon-no">08</span><span class="soon-state">곧 연결</span></span>
+        <span class="soon"><span class="soon-no">09</span><span class="soon-state">곧 연결</span></span>
+        <span class="soon"><span class="soon-no">10</span><span class="soon-state">곧 연결</span></span>
+      </div>
+      <p class="shorts-more">02~10번 별난꿀템 순차 추가 중</p>
     </section>
 
-    <section class="shop" aria-label="쿠팡 인기 바로가기">
+    <section class="shop" data-group="all coupang" aria-label="쿠팡 인기 바로가기">
       <div class="sec-head">
         <h2 class="sec-title">쿠팡 인기 바로가기</h2>
         <span class="sec-desc">특가 · 카테고리</span>
@@ -1026,7 +1617,7 @@
     </section>
 
     <!-- 토스쇼핑 특가 (토스쇼핑 쉐어링크) -->
-    <section class="panel toss-panel" aria-labelledby="h-toss">
+    <section class="panel toss-panel" data-group="all toss" aria-labelledby="h-toss">
       <div class="panel-head">
         <h2 id="h-toss">토스쇼핑 특가</h2>
         <span>생활·생필품</span>
@@ -1081,7 +1672,7 @@
     </section>
 
     <!-- 슬림 접이식 도구 -->
-    <section class="tools" aria-label="무료 도구와 인기 카테고리">
+    <section class="tools" data-group="all" aria-label="무료 도구와 인기 카테고리">
       <div class="tool">
         <button type="button" class="tool-btn" data-fold="t-corner" aria-expanded="false" aria-controls="t-corner">
           <svg class="glyph lead-icon" aria-hidden="true"><use href="#glyph-grid"></use></svg>
@@ -1308,7 +1899,7 @@
       </div>
     </section>
 
-    <div class="install-slim" id="installSlim">
+    <div class="install-slim" id="installSlim" data-group="all">
       <button type="button" class="install-btn" id="installBtn"><span class="install-ico">📲</span><span class="install-label">홈 화면에 추가하기</span></button>
       <p class="install-tip" id="installTip" role="status" aria-live="polite" hidden></p>
     </div>
@@ -1375,11 +1966,14 @@
           try {
             var vh = window.innerHeight || document.documentElement.clientHeight;
             var r = f.getBoundingClientRect();
+            var sb = document.getElementById('searchbar');
+            var off = sb ? Math.round(sb.getBoundingClientRect().height + 10) : 14;
             if (r.bottom > vh - 6) {
               if (btn.classList.contains('tool-btn')) {
                 btn.scrollIntoView({ behavior: 'smooth', block: 'start' });
               } else {
-                f.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                var y = (window.pageYOffset || document.documentElement.scrollTop || 0) + r.top - off;
+                window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
               }
             }
           } catch (e) {}
@@ -1734,6 +2328,147 @@
       urlBox.addEventListener('focus', function () { try { urlBox.select(); } catch (e) {} });
       urlBox.addEventListener('click', function () { try { urlBox.select(); } catch (e) {} });
     }
+  })();
+  </script>
+  <script>
+  /* ---------- 번호·상품명 검색 + 상단 탭 ---------- */
+  (function () {
+    'use strict';
+    var bar = document.getElementById('searchbar');
+    var input = document.getElementById('noSearch');
+    var clearBtn = document.getElementById('searchClear');
+    var tabsBox = document.getElementById('tabs');
+    var results = document.getElementById('searchResults');
+    var srTitle = document.getElementById('srTitle');
+    var srCount = document.getElementById('srCount');
+    var srList = document.getElementById('srList');
+    var emptyNum = document.getElementById('srEmptyNum');
+    var emptyName = document.getElementById('srEmptyName');
+    if (!bar || !input || !tabsBox || !results || !srList) return;
+
+    var groups = Array.prototype.slice.call(document.querySelectorAll('[data-group]'));
+    var tabs = Array.prototype.slice.call(tabsBox.querySelectorAll('.tab[data-tab]'));
+    var cards = Array.prototype.slice.call(srList.querySelectorAll('.sr-card'));
+    var shortsPanel = document.querySelector('.shorts-panel');
+    var TAB_KEY = 'yg.tab';
+    var activeTab = 'all';
+
+    try {
+      var savedTab = window.sessionStorage.getItem(TAB_KEY);
+      if (savedTab && tabsBox.querySelector('.tab[data-tab="' + savedTab + '"]')) activeTab = savedTab;
+    } catch (e) {}
+
+    function norm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
+    cards.forEach(function (c) {
+      c._hay = norm(c.getAttribute('data-name')) + ' ' + norm(c.getAttribute('data-tags'));
+      c._no = c.getAttribute('data-no') ? parseInt(c.getAttribute('data-no'), 10) : 0;
+    });
+
+    function tabAllows(el) {
+      if (activeTab === 'all') return true;
+      return (' ' + (el.getAttribute('data-group') || '') + ' ').indexOf(' ' + activeTab + ' ') !== -1;
+    }
+
+    function applyTab() {
+      groups.forEach(function (el) { el.hidden = !tabAllows(el); });
+      if (shortsPanel) shortsPanel.classList.toggle('is-tab', activeTab === 'shorts');
+    }
+
+    function paintTabs() {
+      tabs.forEach(function (t) {
+        t.setAttribute('aria-pressed', t.getAttribute('data-tab') === activeTab ? 'true' : 'false');
+      });
+    }
+
+    function scrollToTop(smooth) {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (y <= 8) return;
+      try { window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+    }
+
+    var wasSearching = false;
+
+    function runSearch() {
+      var raw = input.value || '';
+      var q = raw.trim();
+      var searching = q.length > 0;
+      if (clearBtn) clearBtn.hidden = raw.length === 0;
+      bar.classList.toggle('is-searching', searching);
+      tabsBox.hidden = searching;
+      results.hidden = !searching;
+      if (!searching) {
+        wasSearching = false;
+        applyTab();
+        return;
+      }
+      if (!wasSearching) scrollToTop(false);
+      wasSearching = true;
+      groups.forEach(function (el) { el.hidden = true; });
+
+      var shown = 0;
+      var m = /^0*(\d+)번?$/.exec(q.replace(/\s+/g, ''));
+      if (m) {
+        var n = parseInt(m[1], 10);
+        cards.forEach(function (c) {
+          var hit = !!c._no && c._no === n;
+          c.hidden = !hit;
+          if (hit) shown++;
+        });
+        if (srTitle) srTitle.textContent = '번호 검색 결과';
+        if (emptyNum) emptyNum.hidden = shown > 0;
+        if (emptyName) emptyName.hidden = true;
+      } else {
+        var toks = q.toLowerCase().split(/\s+/).filter(function (t) { return t.length > 0; }).map(norm);
+        cards.forEach(function (c) {
+          var hit = toks.length > 0 && toks.every(function (t) { return c._hay.indexOf(t) !== -1; });
+          c.hidden = !hit;
+          if (hit) shown++;
+        });
+        if (srTitle) srTitle.textContent = '상품명 검색 결과';
+        if (emptyNum) emptyNum.hidden = true;
+        if (emptyName) emptyName.hidden = shown > 0;
+      }
+      if (srCount) srCount.textContent = shown + '개';
+    }
+
+    input.addEventListener('input', runSearch);
+    input.addEventListener('change', runSearch);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); try { input.blur(); } catch (err) {} }
+      else if (e.key === 'Escape') { input.value = ''; runSearch(); }
+    });
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        runSearch();
+        try { input.focus({ preventScroll: true }); } catch (e) { try { input.focus(); } catch (e2) {} }
+      });
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        var next = t.getAttribute('data-tab') || 'all';
+        var changed = next !== activeTab;
+        activeTab = next;
+        paintTabs();
+        try { window.sessionStorage.setItem(TAB_KEY, activeTab); } catch (e) {}
+        if ((input.value || '').length) input.value = '';
+        wasSearching = false;
+        runSearch();
+        if (changed) scrollToTop(true);
+      });
+    });
+
+    function onScroll() {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      bar.classList.toggle('is-stuck', y > 6);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    paintTabs();
+    runSearch();
+    onScroll();
   })();
   </script>
 </body>
