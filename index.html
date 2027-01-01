@@ -98,7 +98,8 @@
     }
 
     /* ---------- header ---------- */
-    .top { padding: 2px 4px 0; }
+    .top { padding: 2px 4px 0; display: flex; align-items: center; gap: 10px; }
+    .top-text { flex: 1; min-width: 0; }
     .top h1 {
       margin: 0;
       font-size: 27px;
@@ -108,6 +109,86 @@
       color: var(--text);
     }
     .top-sub { margin: 5px 0 0; font-size: 14px; font-weight: 500; line-height: 1.45; color: var(--quiet); }
+
+    /* ---------- share button ---------- */
+    .share-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 48px;
+      margin: 0;
+      padding: 0 16px 0 13px;
+      border: 1px solid #101828;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #273447, var(--navy));
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #0F172A, 0 6px 14px rgb(16 24 40 / .16);
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out, filter 160ms ease-out;
+    }
+    .share-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #0F172A; }
+    .share-btn:focus-visible { outline: 2px solid var(--toss); outline-offset: 2px; }
+    @media (hover: hover) { .share-btn:hover { filter: brightness(1.14); } }
+    .share-btn .share-ico { width: 18px; height: 18px; stroke-width: 2.2; }
+    @media (max-width: 360px) {
+      .share-btn { padding: 0 13px 0 11px; font-size: 14px; }
+      .share-btn .share-ico { width: 17px; height: 17px; }
+    }
+
+    /* ---------- share toast ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: max-content;
+      max-width: calc(100vw - 28px);
+      padding: 13px 18px;
+      border-radius: 16px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+      text-align: center;
+      box-shadow: 0 10px 24px rgb(16 24 40 / .24);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate(-50%, 12px);
+      transition: opacity 180ms ease-out, transform 180ms ease-out, visibility 0s linear 180ms;
+    }
+    .toast.is-show { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity 180ms ease-out, transform 180ms ease-out, visibility 0s; }
+    .toast.is-manual { pointer-events: auto; width: calc(100vw - 28px); max-width: 420px; padding: 14px 16px; }
+    .toast-url {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-align: center;
+    }
+    .toast-url[hidden] { display: none; }
 
     /* ---------- brand quick cards ---------- */
     .brands { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -727,12 +808,19 @@
     <symbol id="glyph-droplet" viewBox="0 0 24 24" fill="none"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
     <symbol id="glyph-grid" viewBox="0 0 24 24" fill="none"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
     <symbol id="glyph-heart" viewBox="0 0 24 24" fill="none"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol>
+    <symbol id="glyph-share" viewBox="0 0 24 24" fill="none"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></symbol>
   </svg>
 
   <main class="wrap">
     <header class="top">
-      <h1>용가리마켓</h1>
-      <p class="top-sub">오늘의 특가 · 생필품 · 생활정보</p>
+      <div class="top-text">
+        <h1>용가리마켓</h1>
+        <p class="top-sub">오늘의 특가 · 생필품 · 생활정보</p>
+      </div>
+      <button type="button" class="share-btn" id="shareBtn" aria-label="용가리마켓 링크 공유하기">
+        <svg class="glyph share-ico" aria-hidden="true"><use href="#glyph-share"></use></svg>
+        <span>공유하기</span>
+      </button>
     </header>
 
     <section class="brands" aria-label="브랜드 바로가기">
@@ -1230,6 +1318,11 @@
     </footer>
   </main>
 
+  <div class="toast" id="shareToast" role="status" aria-live="polite">
+    <span class="toast-msg" id="shareToastMsg"></span>
+    <input class="toast-url" id="shareToastUrl" type="text" readonly inputmode="url" aria-label="용가리마켓 공유 주소" hidden>
+  </div>
+
   <script>
   (function () {
     'use strict';
@@ -1556,6 +1649,91 @@
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
     });
+  })();
+  </script>
+  <script>
+  /* ---------- 공유하기: 네이티브 공유 → 링크 복사 → 직접 복사 폴백 ---------- */
+  (function () {
+    'use strict';
+    var SHARE_URL = 'https://tls554-ui.github.io/yonggari/';
+    var SHARE_TEXT = '용가리마켓 — 쿠팡·토스 특가·생활꿀템 한 번에 모아보기';
+    var btn = document.getElementById('shareBtn');
+    var toast = document.getElementById('shareToast');
+    var msg = document.getElementById('shareToastMsg');
+    var urlBox = document.getElementById('shareToastUrl');
+    if (!btn) return;
+    var timer = 0;
+
+    function showToast(manual) {
+      if (!toast) return;
+      toast.classList.toggle('is-manual', !!manual);
+      if (urlBox) {
+        urlBox.hidden = !manual;
+        if (manual) { try { urlBox.value = SHARE_URL; } catch (e) {} }
+      }
+      if (msg) msg.textContent = manual ? '주소를 길게 눌러 복사해 주세요' : '링크 복사됐어요! 카톡·문자에 붙여 넣으세요';
+      toast.classList.add('is-show');
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () { toast.classList.remove('is-show'); }, manual ? 15000 : 2500);
+    }
+
+    function legacyCopy(text) {
+      var ok = false, ta = null;
+      try {
+        ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '0';
+        ta.style.width = '1px';
+        ta.style.height = '1px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); }
+        ta.select();
+        try { ta.setSelectionRange(0, text.length); } catch (e) {}
+        ok = !!document.execCommand('copy');
+      } catch (e) { ok = false; }
+      if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+      return ok;
+    }
+
+    function copyLink() {
+      var clip = navigator.clipboard;
+      if (clip && typeof clip.writeText === 'function') {
+        try {
+          clip.writeText(SHARE_URL).then(function () { showToast(false); }, function () {
+            if (legacyCopy(SHARE_URL)) showToast(false); else showToast(true);
+          });
+          return;
+        } catch (e) {}
+      }
+      if (legacyCopy(SHARE_URL)) showToast(false); else showToast(true);
+    }
+
+    btn.addEventListener('click', function () {
+      if (navigator.share && typeof navigator.share === 'function') {
+        var p;
+        try {
+          p = navigator.share({ title: '용가리마켓', text: SHARE_TEXT, url: SHARE_URL });
+        } catch (e) { p = null; }
+        if (p && typeof p.then === 'function') {
+          p.then(function () {}, function (err) {
+            if (err && err.name === 'AbortError') return;
+            copyLink();
+          });
+          return;
+        }
+        if (p) return;
+      }
+      copyLink();
+    });
+
+    if (urlBox) {
+      urlBox.addEventListener('focus', function () { try { urlBox.select(); } catch (e) {} });
+      urlBox.addEventListener('click', function () { try { urlBox.select(); } catch (e) {} });
+    }
   })();
   </script>
 </body>
