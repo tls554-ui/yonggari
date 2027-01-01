@@ -199,6 +199,84 @@
     }
     .sec-desc { margin-left: auto; font-size: 12.5px; font-weight: 500; color: var(--quiet); white-space: nowrap; }
 
+    /* ---------- shorts pick ---------- */
+    .shorts-panel { background: #fff; border: 1.5px solid #FFD3D4; border-radius: 20px; padding: 16px 14px 14px; box-shadow: var(--shadow); }
+    .shorts-panel .panel-head { margin-bottom: 12px; }
+    .shorts-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 26px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--coupang);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .shorts-panel .panel-head h2 { font-size: 17.5px; }
+    .shorts-go {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 88px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1.5px solid #FFC9CB;
+      background: linear-gradient(180deg, #FFF7F7, #FFEFF0);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: 0 4px 0 #F3B6B8, 0 8px 18px rgb(229 37 40 / .12);
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out, background-color 140ms ease-out;
+    }
+    .shorts-go:active { transform: translateY(3px); box-shadow: 0 1px 0 #F3B6B8; background: #FFE9EA; }
+    @media (hover: hover) { .shorts-go:hover { background: #FFF0F1; } }
+    .shorts-no {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--coupang);
+      color: #fff;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      box-shadow: 0 2px 0 #A8171A;
+    }
+    .shorts-text { flex: 1; min-width: 0; display: block; }
+    .shorts-kicker { display: block; font-size: 12.5px; font-weight: 800; color: var(--coupang); letter-spacing: -0.01em; margin-bottom: 2px; }
+    .shorts-title { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; color: var(--text); }
+    .shorts-sub { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 500; color: var(--quiet); line-height: 1.4; }
+    .shorts-go-pill {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--coupang);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      box-shadow: 0 2px 0 #A8171A;
+      white-space: nowrap;
+    }
+    .shorts-go-pill::after { content: "›"; font-size: 17px; line-height: 1; margin-top: -2px; }
+    @media (max-width: 360px) {
+      .shorts-go { gap: 9px; padding: 12px; }
+      .shorts-no { width: 40px; height: 40px; border-radius: 12px; font-size: 17px; }
+      .shorts-title { font-size: 15px; }
+      .shorts-go-pill { padding: 7px 9px; font-size: 13px; }
+    }
+
     /* ---------- 2x3 big buttons ---------- */
     .shop { display: flex; flex-direction: column; }
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -666,6 +744,22 @@
     </section>
 
     <p class="affiliate-note"><strong>제휴 안내</strong> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+    <section class="shorts-panel" aria-labelledby="h-shorts">
+      <div class="panel-head">
+        <h2 id="h-shorts"><span class="shorts-badge">쇼츠 01</span>쇼츠 소개 상품</h2>
+        <span>유튜브 쇼츠 1호</span>
+      </div>
+      <a class="shorts-go" href="https://link.coupang.com/a/jXqI5TJ5Lo" rel="noopener noreferrer sponsored">
+        <span class="shorts-no" aria-hidden="true">01</span>
+        <span class="shorts-text">
+          <span class="shorts-kicker">쇼츠 01 · 강아지 발바닥 보습</span>
+          <span class="shorts-title">01 · 나나봉봉 코코넛오일 강아지 코밤 발바닥 보습제</span>
+          <span class="shorts-sub">유튜브 쇼츠에서 소개한 상품 · 누르면 쿠팡으로 이동해요</span>
+        </span>
+        <span class="shorts-go-pill">열기</span>
+      </a>
+    </section>
 
     <section class="shop" aria-label="쿠팡 인기 바로가기">
       <div class="sec-head">
