@@ -12,16 +12,16 @@
   <meta property="og:site_name" content="용가리마켓">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:url" content="https://tls554-ui.github.io/yonggari/">
-  <meta property="og:title" content="용가리마켓 — 오늘의 특가와 생활 꿀템">
-  <meta property="og:description" content="오늘의 특가와 생필품, 겨울 살림·반려견 케어·생활 공구까지 한곳에서 모은 쇼핑 바로가기. 쿠팡·토스쇼핑 제휴 링크를 모았습니다.">
-  <meta property="og:image" content="https://tls554-ui.github.io/yonggari/og.png">
+  <meta property="og:title" content="용가리마켓 · 오늘의 특가와 생활 꿀템">
+  <meta property="og:description" content="토스쇼핑 특가부터 쇼츠 별난꿀템까지, 번호로 바로 찾아보세요.">
+  <meta property="og:image" content="https://tls554-ui.github.io/yonggari/og.png?v=5">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="용가리마켓 — 오늘의 특가와 생활 꿀템">
+  <meta property="og:image:alt" content="용가리마켓 · 오늘의 특가와 생활 꿀템">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="용가리마켓 — 오늘의 특가와 생활 꿀템">
-  <meta name="twitter:description" content="오늘의 특가와 생필품, 겨울 살림·반려견 케어·생활 공구까지 한곳에서 모은 쇼핑 바로가기. 쿠팡·토스쇼핑 제휴 링크를 모았습니다.">
-  <meta name="twitter:image" content="https://tls554-ui.github.io/yonggari/og.png">
+  <meta name="twitter:title" content="용가리마켓 · 오늘의 특가와 생활 꿀템">
+  <meta name="twitter:description" content="토스쇼핑 특가부터 쇼츠 별난꿀템까지, 번호로 바로 찾아보세요.">
+  <meta name="twitter:image" content="https://tls554-ui.github.io/yonggari/og.png?v=5">
   <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -463,6 +463,64 @@
       .hero h1 { font-size: 29px; }
     }
 
+    /* ============ 홈 화면 바로가기 (설치) ============ */
+    .install-row { margin-top: 16px; display: flex; justify-content: center; }
+    .install-pill {
+      appearance: none; -webkit-appearance: none; cursor: pointer;
+      min-height: 44px; padding: 0 18px 0 15px; border-radius: 999px;
+      border: 1px solid var(--hair); background: rgba(255, 255, 255, .92); color: var(--ink);
+      font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 6px 16px rgba(0, 0, 0, .05);
+      transition: transform .1s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .install-pill .ic { width: 17px; height: 17px; color: var(--toss); stroke-width: 2.4; }
+    .install-pill:active { transform: scale(.97); background: var(--band); }
+    @media (hover: hover) and (pointer: fine) {
+      .install-pill:hover { box-shadow: 0 2px 4px rgba(0, 0, 0, .05), 0 10px 22px rgba(0, 0, 0, .08); }
+    }
+    @media (display-mode: standalone) { .install-row { display: none !important; } }
+    html.ins-lock, html.ins-lock body { overflow: hidden; }
+
+    /* 안내 바텀시트 */
+    .ins-back {
+      position: fixed; inset: 0; z-index: 120; display: flex; align-items: flex-end; justify-content: center;
+      background: rgba(0, 0, 0, .42); opacity: 0; transition: opacity .2s ease;
+      -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    }
+    .ins-back.is-open { opacity: 1; }
+    .ins-sheet {
+      position: relative; width: min(480px, 100%); max-height: 88vh; overflow-y: auto; outline: none;
+      background: #fff; color: var(--ink); border-radius: 28px 28px 0 0;
+      padding: 10px 22px calc(20px + env(safe-area-inset-bottom));
+      box-shadow: 0 -12px 44px rgba(0, 0, 0, .22);
+      transform: translateY(28px); transition: transform .22s ease; text-align: left;
+    }
+    .ins-back.is-open .ins-sheet { transform: translateY(0); }
+    .ins-grab { width: 40px; height: 5px; border-radius: 99px; background: rgba(0, 0, 0, .16); margin: 0 auto 16px; }
+    .ins-top { display: flex; align-items: center; gap: 14px; }
+    .ins-appicon { width: 58px; height: 58px; border-radius: 16px; flex: none; display: block; background: var(--toss); box-shadow: 0 6px 16px rgba(0, 64, 255, .24); }
+    .ins-title { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; }
+    .ins-sub { margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--sub); font-weight: 500; }
+    .ins-list { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .ins-step { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 18px; background: var(--band); }
+    .ins-step.is-now { background: var(--toss-soft); box-shadow: inset 0 0 0 1.5px rgba(0, 100, 255, .38); }
+    .ins-badge { flex: none; margin-top: 1px; width: 30px; height: 30px; border-radius: 10px; background: #fff; color: var(--sub); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; line-height: 1; }
+    .ins-step.is-now .ins-badge { background: var(--toss); color: #fff; }
+    .ins-body { min-width: 0; }
+    .ins-name { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; }
+    .ins-now-tag { display: none; font-size: 11px; font-weight: 800; color: var(--toss); background: #fff; border-radius: 99px; padding: 3px 8px; line-height: 1.1; }
+    .ins-step.is-now .ins-now-tag { display: inline-flex; }
+    .ins-how { margin-top: 3px; font-size: 14px; line-height: 1.5; color: var(--sub); font-weight: 500; }
+    .ins-how b { color: var(--ink); font-weight: 700; }
+    .ins-copy { margin-top: 14px; display: flex; gap: 8px; }
+    .ins-url { flex: 1; min-width: 0; height: 48px; padding: 0 10px; border-radius: 14px; border: 1px solid var(--hair); background: #fff; color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: -0.035em; }
+    .ins-copy-btn { appearance: none; -webkit-appearance: none; cursor: pointer; flex: none; height: 48px; padding: 0 14px; border-radius: 14px; border: 0; background: var(--toss); color: #fff; font-size: 14.5px; font-weight: 700; white-space: nowrap; transition: transform .1s ease, background .15s ease; }
+    .ins-copy-btn.is-ok { background: var(--ink); }
+    .ins-copy-btn:active { transform: scale(.97); }
+    .ins-close { appearance: none; -webkit-appearance: none; margin-top: 10px; width: 100%; min-height: 48px; border-radius: 14px; border: 0; background: var(--band); color: var(--ink); font-size: 15px; font-weight: 700; cursor: pointer; }
+    .ins-close:active { opacity: .75; }
+
   </style>
 </head>
 <body id="top">
@@ -473,6 +531,7 @@
     <symbol id="ic-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
     <symbol id="ic-share" viewBox="0 0 24 24"><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="m8.7 10.8 6.6-4M8.7 13.2l6.6 4"/></symbol>
     <symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol>
+    <symbol id="ic-install" viewBox="0 0 24 24"><path d="M12 4v10.5"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></symbol>
   </svg>
 
   <header class="site-head" id="siteHead">
@@ -561,8 +620,60 @@
           <a class="btn btn-toss" href="https://toss.shopping/_m/vqOYvS0C" rel="noopener noreferrer sponsored">토스쇼핑 홈 <svg class="ic" aria-hidden="true"><use href="#ic-chev"></use></svg></a>
           <a class="btn btn-ink" href="https://link.coupang.com/a/jKcQMnYcyO" rel="noopener noreferrer sponsored">쿠팡 홈 <svg class="ic" aria-hidden="true"><use href="#ic-chev"></use></svg></a>
         </div>
+        <div class="install-row" id="installRow">
+          <button type="button" class="install-pill" id="btnInstall" aria-haspopup="dialog" aria-controls="installSheet">
+            <svg class="ic" aria-hidden="true"><use href="#ic-install"></use></svg><span>홈 화면 바로가기</span>
+          </button>
+        </div>
       </div>
     </section>
+
+    
+      <section class="sec band" id="secShorts" data-group="all shorts" aria-labelledby="h-shorts">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <p class="sec-kicker red">🔥 쇼츠</p>
+              <h2 id="h-shorts">별난꿀템</h2>
+            </div>
+            <p class="sec-desc">01~10번 · 순차 추가</p>
+          </div>
+          <div class="bento-grid">
+            <a class="bento b-shorts wide" href="https://link.coupang.com/a/jXqI5TJ5Lo" rel="noopener noreferrer sponsored">
+              <span class="shorts-row">
+                <span class="shorts-no" aria-hidden="true">01번</span>
+                <span class="shorts-text">
+                  <span class="kicker red">강아지 발바닥 보습</span>
+                  <span class="title xl">나나봉봉 코코넛오일 고양이 강아지 코밤</span>
+                  <span class="tip">유튜브 쇼츠에서 소개한 상품</span>
+                </span>
+              </span>
+              <span class="cta red">열기 <svg class="ic" aria-hidden="true"><use href="#ic-chev"></use></svg></span>
+            </a>
+            <div class="bento b-toss-go wide">
+              <h3 class="b-sub-h"><span class="heart" aria-hidden="true">💙</span>토스쇼핑 별난·특가 바로가기</h3>
+              <div class="stb-grid">
+                <a class="stb wide" href="https://toss.shopping/_m/vqOYvS0C" rel="noopener noreferrer sponsored"><span class="stb-text"><span class="stb-name">토스쇼핑 홈</span><span class="stb-sub">가격은 낮게 기준은 높게, 믿음직한 토스쇼핑</span></span><svg class="ic" aria-hidden="true"><use href="#ic-chev"></use></svg></a><a class="stb" href="https://toss.shopping/_m/1ib5ss6f" rel="noopener noreferrer sponsored"><span class="stb-name">오늘의 특가</span><svg class="ic" aria-hidden="true"><use href="#ic-chev"></use></svg></a><a class="stb" href="https://toss.shopping/_m/hnzuyZQ6" rel="noopener noreferrer sponsored"><span class="stb-name">최저가 검색</span><svg class="ic" aria-hidden="true"><use href="#ic-chev"></use></svg></a>
+              </div>
+            </div>
+          </div>
+          <div class="soon-wrap">
+            <div class="soon-grid" aria-label="곧 연결되는 번호 02번부터 10번">
+              <span class="soon"><span class="soon-no">02</span><span class="soon-state">토스쇼핑 · 쿠팡 링크 곧 연결</span></span>
+<span class="soon"><span class="soon-no">03</span><span class="soon-state">토스쇼핑 · 쿠팡 링크 곧 연결</span></span>
+<span class="soon"><span class="soon-no">04</span><span class="soon-state">토스쇼핑 · 쿠팡 링크 곧 연결</span></span>
+<span class="soon"><span class="soon-no">05</span><span class="soon-state">토스쇼핑 · 쿠팡 링크 곧 연결</span></span>
+<span class="soon"><span class="soon-no">06</span><span class="soon-state">토스쇼핑 · 쿠팡 링크 곧 연결</span></span>
+<span class="soon"><span class="soon-no">07</span><span class="soon-state">토스쇼핑 · 쿠팡 링크 곧 연결</span></span>
+<span class="soon"><span class="soon-no">08</span><span class="soon-state">토스쇼핑 · 쿠팡 링크 곧 연결</span></span>
+<span class="soon"><span class="soon-no">09</span><span class="soon-state">토스쇼핑 · 쿠팡 링크 곧 연결</span></span>
+<span class="soon"><span class="soon-no">10</span><span class="soon-state">토스쇼핑 · 쿠팡 링크 곧 연결</span></span>
+            </div>
+            <p class="shorts-more">02~10번 별난꿀템 순차 추가 중</p>
+          </div>
+          <p class="fine">✱ 이 포스팅은 토스쇼핑 쉐어링크·쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </div>
+      </section>
 
     
       <section class="sec" data-group="all toss" aria-labelledby="h-toss">
@@ -609,53 +720,6 @@
           </div>
           <p class="fine">※ 2027-01-01 확인가 · 가격 변동 가능 · 토스쇼핑 앱·회원 조건에 따라 다를 수 있어요</p>
           <p class="fine">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-        </div>
-      </section>
-
-    
-      <section class="sec band" data-group="all shorts" aria-labelledby="h-shorts">
-        <div class="container">
-          <div class="sec-head">
-            <div>
-              <p class="sec-kicker red">🔥 쇼츠</p>
-              <h2 id="h-shorts">별난꿀템</h2>
-            </div>
-            <p class="sec-desc">01~10번 · 순차 추가</p>
-          </div>
-          <div class="bento-grid">
-            <a class="bento b-shorts wide" href="https://link.coupang.com/a/jXqI5TJ5Lo" rel="noopener noreferrer sponsored">
-              <span class="shorts-row">
-                <span class="shorts-no" aria-hidden="true">01번</span>
-                <span class="shorts-text">
-                  <span class="kicker red">강아지 발바닥 보습</span>
-                  <span class="title xl">나나봉봉 코코넛오일 고양이 강아지 코밤</span>
-                  <span class="tip">유튜브 쇼츠에서 소개한 상품</span>
-                </span>
-              </span>
-              <span class="cta red">열기 <svg class="ic" aria-hidden="true"><use href="#ic-chev"></use></svg></span>
-            </a>
-            <div class="bento b-toss-go wide">
-              <h3 class="b-sub-h"><span class="heart" aria-hidden="true">💙</span>토스쇼핑 별난·특가 바로가기</h3>
-              <div class="stb-grid">
-                <a class="stb wide" href="https://toss.shopping/_m/vqOYvS0C" rel="noopener noreferrer sponsored"><span class="stb-text"><span class="stb-name">토스쇼핑 홈</span><span class="stb-sub">가격은 낮게 기준은 높게, 믿음직한 토스쇼핑</span></span><svg class="ic" aria-hidden="true"><use href="#ic-chev"></use></svg></a><a class="stb" href="https://toss.shopping/_m/1ib5ss6f" rel="noopener noreferrer sponsored"><span class="stb-name">오늘의 특가</span><svg class="ic" aria-hidden="true"><use href="#ic-chev"></use></svg></a><a class="stb" href="https://toss.shopping/_m/hnzuyZQ6" rel="noopener noreferrer sponsored"><span class="stb-name">최저가 검색</span><svg class="ic" aria-hidden="true"><use href="#ic-chev"></use></svg></a>
-              </div>
-            </div>
-          </div>
-          <div class="soon-wrap">
-            <div class="soon-grid" aria-label="곧 연결되는 번호 02번부터 10번">
-              <span class="soon"><span class="soon-no">02</span><span class="soon-state">토스쇼핑 · 쿠팡 링크 곧 연결</span></span>
-<span class="soon"><span class="soon-no">03</span><span class="soon-state">토스쇼핑 · 쿠팡 링크 곧 연결</span></span>
-<span class="soon"><span class="soon-no">04</span><span class="soon-state">토스쇼핑 · 쿠팡 링크 곧 연결</span></span>
-<span class="soon"><span class="soon-no">05</span><span class="soon-state">토스쇼핑 · 쿠팡 링크 곧 연결</span></span>
-<span class="soon"><span class="soon-no">06</span><span class="soon-state">토스쇼핑 · 쿠팡 링크 곧 연결</span></span>
-<span class="soon"><span class="soon-no">07</span><span class="soon-state">토스쇼핑 · 쿠팡 링크 곧 연결</span></span>
-<span class="soon"><span class="soon-no">08</span><span class="soon-state">토스쇼핑 · 쿠팡 링크 곧 연결</span></span>
-<span class="soon"><span class="soon-no">09</span><span class="soon-state">토스쇼핑 · 쿠팡 링크 곧 연결</span></span>
-<span class="soon"><span class="soon-no">10</span><span class="soon-state">토스쇼핑 · 쿠팡 링크 곧 연결</span></span>
-            </div>
-            <p class="shorts-more">02~10번 별난꿀템 순차 추가 중</p>
-          </div>
-          <p class="fine">✱ 이 포스팅은 토스쇼핑 쉐어링크·쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
         </div>
       </section>
 
@@ -918,6 +982,55 @@
     </div>
   </footer>
 
+  <!-- 홈 화면 바로가기 안내 바텀시트 -->
+  <div class="ins-back" id="installSheet" hidden>
+    <div class="ins-sheet" role="dialog" aria-modal="true" aria-labelledby="insTitle" tabindex="-1">
+      <div class="ins-grab" aria-hidden="true"></div>
+      <div class="ins-top">
+        <img class="ins-appicon" src="./icon-192.png" alt="" onerror="this.style.visibility='hidden'">
+        <div>
+          <p class="ins-title" id="insTitle">용가리마켓 홈 화면에 추가</p>
+          <p class="ins-sub">홈 화면에 두면 앱처럼 한 번에 열려요.</p>
+        </div>
+      </div>
+      <ul class="ins-list" id="insList">
+        <li class="ins-step" data-step="android">
+          <span class="ins-badge" aria-hidden="true">⋮</span>
+          <div class="ins-body">
+            <p class="ins-name">안드로이드 크롬 <span class="ins-now-tag">지금 이 기기</span></p>
+            <p class="ins-how">오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 누르세요.</p>
+          </div>
+        </li>
+        <li class="ins-step" data-step="ios">
+          <span class="ins-badge" aria-hidden="true">↑</span>
+          <div class="ins-body">
+            <p class="ins-name">아이폰 Safari <span class="ins-now-tag">지금 이 기기</span></p>
+            <p class="ins-how">아래쪽 공유 버튼 <b>□↑</b> → <b>홈 화면에 추가</b>를 누르세요.</p>
+          </div>
+        </li>
+        <li class="ins-step" data-step="kakao">
+          <span class="ins-badge" aria-hidden="true">⋮</span>
+          <div class="ins-body">
+            <p class="ins-name">카카오톡에서 열었다면 <span class="ins-now-tag">지금 이 화면</span></p>
+            <p class="ins-how">오른쪽 아래 <b>⋮</b> → <b>다른 브라우저로 열기</b> 후 크롬·Safari에서 홈 화면에 추가하세요.</p>
+          </div>
+        </li>
+        <li class="ins-step" data-step="webview">
+          <span class="ins-badge" aria-hidden="true">↗</span>
+          <div class="ins-body">
+            <p class="ins-name">피클 미니앱·인앱 브라우저 <span class="ins-now-tag">지금 이 화면</span></p>
+            <p class="ins-how">아래 주소를 복사해 크롬·Safari에서 열면 홈 화면에 추가할 수 있어요.</p>
+          </div>
+        </li>
+      </ul>
+      <div class="ins-copy">
+        <input class="ins-url" id="insUrl" type="text" readonly value="https://tls554-ui.github.io/yonggari/" aria-label="용가리마켓 주소">
+        <button type="button" class="ins-copy-btn" id="insCopyBtn">주소 복사</button>
+      </div>
+      <button type="button" class="ins-close" id="insClose">닫기</button>
+    </div>
+  </div>
+
   <div class="toast" id="shareToast" role="status" aria-live="polite">
     <span class="toast-msg" id="shareToastMsg"></span>
     <input class="toast-url" id="shareToastUrl" type="text" readonly inputmode="url" aria-label="용가리마켓 공유 주소" hidden>
@@ -1138,6 +1251,31 @@
 
       paintTabs();
       runSearch();
+
+      /* 번호 딥링크: ?no=01 · ?no=1 · #01 · #no=01 → 검색창에 번호를 넣고 그 번호 카드만 펼치기 */
+      function deepLinkNo() {
+        var raw = '';
+        try {
+          var sp = new URLSearchParams(window.location.search || '');
+          raw = sp.get('no') || '';
+        } catch (e) {}
+        if (!raw && window.location.hash) {
+          var mh = /^#(?:no=)?0*(\d+)번?$/i.exec(window.location.hash);
+          if (mh) raw = mh[1];
+          else if (/^#no=/i.test(window.location.hash)) {
+            try { raw = decodeURIComponent(window.location.hash.replace(/^#no=/i, '')); } catch (e) { raw = ''; }
+          }
+        }
+        var m = /^\s*0*(\d+)\s*번?\s*$/.exec(String(raw));
+        return m ? m[1] : '';
+      }
+      (function applyDeepLink() {
+        var n = deepLinkNo();
+        if (!n) return;
+        input.value = n.length < 2 ? ('0' + n) : n;
+        runSearch();
+        try { window.scrollTo(0, 0); } catch (e) {}
+      })();
     })();
   </script>
   <script>
@@ -1150,6 +1288,156 @@
       navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
     });
   })();
+  </script>
+  <script>
+    /* ---------- 홈 화면 바로가기(설치): beforeinstallprompt → 즉시 설치 / 그 외엔 안내 시트 ---------- */
+    (function () {
+      'use strict';
+      var URL = 'https://tls554-ui.github.io/yonggari/';
+      var row = document.getElementById('installRow');
+      var btn = document.getElementById('btnInstall');
+      var sheet = document.getElementById('installSheet');
+      var list = document.getElementById('insList');
+      var closeBtn = document.getElementById('insClose');
+      var copyBtn = document.getElementById('insCopyBtn');
+      var urlBox = document.getElementById('insUrl');
+      if (!row || !btn || !sheet) return;
+
+      var deferPrompt = null;
+      var lastFocus = null;
+      var copyTimer = 0;
+
+      function isStandalone() {
+        try {
+          if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+        } catch (e) {}
+        return window.navigator.standalone === true;
+      }
+      function hideInstall() { row.hidden = true; }
+      if (isStandalone()) hideInstall();
+
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferPrompt = e;
+        if (!isStandalone()) row.hidden = false;
+      });
+      window.addEventListener('appinstalled', function () { deferPrompt = null; hideInstall(); closeSheet(); });
+
+      /* 지금 이 기기·브라우저 판별 → 해당 안내를 맨 위로 올리고 강조 */
+      var ua = navigator.userAgent || '';
+      var isKakao = /KAKAOTALK/i.test(ua);
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isWebview = isAndroid && /;\s*wv\)/i.test(ua);
+      var which = isKakao ? 'kakao' : (isWebview ? 'webview' : (isIOS ? 'ios' : (isAndroid ? 'android' : '')));
+      if (which && list) {
+        var nowStep = list.querySelector('.ins-step[data-step="' + which + '"]');
+        if (nowStep) {
+          nowStep.classList.add('is-now');
+          list.insertBefore(nowStep, list.firstChild);
+        }
+      }
+
+      function openSheet() {
+        lastFocus = document.activeElement;
+        sheet.hidden = false;
+        document.documentElement.classList.add('ins-lock');
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () { sheet.classList.add('is-open'); });
+        });
+        window.setTimeout(function () {
+          if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) {} }
+        }, 80);
+      }
+      function closeSheet() {
+        if (sheet.hidden) return;
+        sheet.classList.remove('is-open');
+        document.documentElement.classList.remove('ins-lock');
+        window.setTimeout(function () { sheet.hidden = true; }, 210);
+        if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+      }
+
+      btn.addEventListener('click', function () {
+        if (deferPrompt) {
+          var ev = deferPrompt;
+          deferPrompt = null;
+          try {
+            ev.prompt();
+            if (ev.userChoice && typeof ev.userChoice.then === 'function') {
+              ev.userChoice.then(function (res) { if (res && res.outcome === 'accepted') hideInstall(); }, function () {});
+            }
+            return;
+          } catch (e) { /* 네이티브 팝업 실패 → 안내 시트로 폴백 */ }
+        }
+        openSheet();
+      });
+
+      sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
+      if (closeBtn) closeBtn.addEventListener('click', closeSheet);
+      document.addEventListener('keydown', function (e) {
+        if (sheet.hidden) return;
+        if (e.key === 'Escape') { e.preventDefault(); closeSheet(); return; }
+        if (e.key === 'Tab') {
+          var f = sheet.querySelectorAll('button, input');
+          if (!f.length) return;
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+
+      /* 주소 복사: clipboard → execCommand 폴백 → 입력창 선택(길게 눌러 복사) */
+      function flashCopy(label, ok) {
+        if (!copyBtn) return;
+        copyBtn.textContent = label;
+        copyBtn.classList.toggle('is-ok', !!ok);
+        window.clearTimeout(copyTimer);
+        copyTimer = window.setTimeout(function () { copyBtn.textContent = '주소 복사'; copyBtn.classList.remove('is-ok'); }, 2000);
+      }
+      function legacyCopy(text) {
+        var ok = false, ta = null;
+        try {
+          ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.left = '0';
+          ta.style.width = '1px';
+          ta.style.height = '1px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); }
+          ta.select();
+          try { ta.setSelectionRange(0, text.length); } catch (e) {}
+          ok = !!document.execCommand('copy');
+        } catch (e) { ok = false; }
+        if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+        return ok;
+      }
+      function selectUrl() {
+        if (!urlBox) return;
+        try { urlBox.focus({ preventScroll: true }); } catch (e) {}
+        try { urlBox.select(); } catch (e) {}
+        try { urlBox.setSelectionRange(0, URL.length); } catch (e) {}
+      }
+      if (copyBtn) copyBtn.addEventListener('click', function () {
+        var clip = navigator.clipboard;
+        if (clip && typeof clip.writeText === 'function') {
+          try {
+            clip.writeText(URL).then(function () { flashCopy('복사됨 ✓', true); }, function () {
+              if (legacyCopy(URL)) flashCopy('복사됨 ✓', true); else { selectUrl(); flashCopy('길게 눌러 복사', false); }
+            });
+            return;
+          } catch (e) {}
+        }
+        if (legacyCopy(URL)) flashCopy('복사됨 ✓', true); else { selectUrl(); flashCopy('길게 눌러 복사', false); }
+      });
+      if (urlBox) {
+        urlBox.addEventListener('focus', function () { try { urlBox.select(); } catch (e) {} });
+        urlBox.addEventListener('click', function () { try { urlBox.select(); } catch (e) {} });
+      }
+    })();
   </script>
 </body>
 </html>
